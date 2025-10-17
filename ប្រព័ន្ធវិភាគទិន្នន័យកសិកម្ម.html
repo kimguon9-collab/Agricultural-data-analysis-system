@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ប្រព័ន្ធវ័យឆ្លាតកសិកម្ម - AgriSmart</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2ecc71;
+            --secondary-color: #27ae60;
+            --accent-color: #e74c3c;
+            --text-color: #2c3e50;
+            --light-bg: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+        }
+
+        body {
+            font-family: 'Koulen', 'Arial', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-logo i {
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-color);
+        }
+
+        .btn-login {
+            background: var(--primary-color);
+            color: var(--white) !important;
+            padding: 8px 20px;
+            border-radius: var(--border-radius);
+            transition: background 0.3s ease;
+        }
+
+        .btn-login:hover {
+            background: var(--secondary-color);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .bar {
+            width: 25px;
+            height: 3px;
+            background: var(--text-color);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Page Sections */
+        .page {
+            display: none;
+            padding: 100px 0 40px;
+            min-height: 100vh;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 120px 0 80px;
+        }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 12px 30px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary-color);
+        }
+
+        .hero-image {
+            position: relative;
+            height: 400px;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: var(--white);
+            color: var(--text-color);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            width: 150px;
+        }
+
+        .floating-card:nth-child(1) {
+            top: 20%;
+            left: 10%;
+        }
+
+        .floating-card:nth-child(2) {
+            top: 50%;
+            right: 10%;
+        }
+
+        .floating-card:nth-child(3) {
+            bottom: 10%;
+            left: 30%;
+        }
+
+        .floating-card i {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--text-color);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--light-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .feature-icon i {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 60px 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Dashboard Styles */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-container {
+            height: 300px;
+            position: relative;
+        }
+
+        /* Data Analysis Styles */
+        .analysis-controls {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .control-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+        }
+
+        /* Crop Recommendation Styles */
+        .recommendation-form {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .result-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-top: 2rem;
+        }
+
+        .crop-score {
+            display: inline-block;
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .notifications {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .notification-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--light-bg);
+            border-radius: var(--border-radius);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-color);
+            color: var(--white);
+            padding: 40px 0;
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: var(--white);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: var(--shadow);
+                padding: 2rem 0;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .floating-card {
+                position: relative;
+                margin: 1rem auto;
+            }
+
+            .hero-image {
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-seedling"></i>
+                <span>AgriSmart</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a class="nav-link active" onclick="showPage('home')">ទំព័រដើម</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" onclick="showPage('dashboard')">ផ្ទាំងគ្រប់គ្រង</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" onclick="showPage('analysis')">វិភាគទិន្នន័យ</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" onclick="showPage('recommendation')">ណែនាំដំណាំ</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link btn-login">ចូលប្រើ</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <section id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-container">
+                    <div class="hero-content">
+                        <h1 class="hero-title">ប្រព័ន្ធទំនាក់ទំនងវ័យឆ្លាតសម្រាប់កសិកម្ម</h1>
+                        <p class="hero-description">
+                            ប្រើប្រាស់ AI និងទិន្នន័យវិភាគ ដើម្បីបង្កើនទិន្នផលដំណាំ 
+                            និងកាត់បន្ថយហានិភ័យក្នុងការធ្វើកសិកម្ម
+                        </p>
+                        <div class="hero-buttons">
+                            <button class="btn-primary" onclick="showPage('dashboard')">
+                                ចាប់ផ្តើមប្រើ
+                            </button>
+                            <button class="btn-secondary" onclick="scrollToFeatures()">
+                                ស្វែងយល់បន្ថែម
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <div class="floating-card">
+                            <i class="fas fa-chart-line"></i>
+                            <h4>ទិន្នផលកើន 30%</h4>
+                        </div>
+                        <div class="floating-card">
+                            <i class="fas fa-cloud-rain"></i>
+                            <h4>ទឹកភ្លៀងព្យាករណ៍</h4>
+                        </div>
+                        <div class="floating-card">
+                            <i class="fas fa-leaf"></i>
+                            <h4>សុខភាពដំណាំ</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features">
+            <div class="container">
+                <h2 class="section-title">លក្ខណៈពិសេស</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-analytics"></i>
+                        </div>
+                        <h3>វិភាគទិន្នផល</h3>
+                        <p>វិភាគ និងទស្សនាពីទិន្នផលដំណាំ និងកត្តាប៉ះពាល់</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3>ណែនាំដំណាំ AI</h3>
+                        <p>ទទួលបានការណែនាំដំណាំដែលសមស្របតាមបរិស្ថាន</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-cloud-sun-rain"></i>
+                        </div>
+                        <h3>ព្យាករណ៍អាកាសធាតុ</h3>
+                        <p>ព្យាករណ៍អាកាសធាតុសម្រាប់គម្រោងដាំដុះ</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bug"></i>
+                        </div>
+                        <h3>ការតាមដានជំងឺ</h3>
+                        <p>ស្វែងរក និងទស្សនាពីជំងឺដំណាំតាមពេលវេលាជាក់ស្តែង</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h3>500+</h3>
+                        <p>កសិករប្រើប្រាស់</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>30%</h3>
+                        <p>ទិន្នផលកើន</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>15</h3>
+                        <p>ប្រភេទដំណាំ</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>95%</h3>
+                        <p>ភាពជាក់លាក់</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- Dashboard Page -->
+    <section id="dashboard" class="page">
+        <div class="container">
+            <h1 class="section-title">ផ្ទាំងគ្រប់គ្រងកសិកម្ម</h1>
+            
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>ទិន្នផលប្រចាំខែ</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="yieldChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>ការចែកចាយដំណាំ</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="cropChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>ទិន្នន័យអាកាសធាតុ</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="weatherChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>ស្ថិតិសំខាន់ៗ</h3>
+                    </div>
+                    <div class="stats-grid" style="grid-template-columns: 1fr;">
+                        <div class="stat-item">
+                            <h3>4.2</h3>
+                            <p>ទិន្នផលមធ្យម (តោន/ហិកតា)</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>85%</h3>
+                            <p>សុខភាពដំណាំ</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>28°C</h3>
+                            <p>សីតុណ្ហភាពជាមធ្យម</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3>ការជូនដំណឹងថ្មី</h3>
+                    <div class="notifications">
+                        <div class="notification-item">
+                            <i class="fas fa-exclamation-triangle" style="color: #e74c3c;"></i>
+                            <span>ព្រមាន: ទឹកភ្លៀងខ្លាំងរំពឹងទុកក្នុង 3 ថ្ងៃ</span>
+                        </div>
+                        <div class="notification-item">
+                            <i class="fas fa-info-circle" style="color: #3498db;"></i>
+                            <span>តម្លៃស្រូវកើន 5% ក្នុងសប្តាហ៍នេះ</span>
+                        </div>
+                        <div class="notification-item">
+                            <i class="fas fa-check-circle" style="color: #2ecc71;"></i>
+                            <span>ដំណាំស្រូវទទួលបានទិន្នផលល្អ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Analysis Page -->
+    <section id="analysis" class="page">
+        <div class="container">
+            <h1 class="section-title">វិភាគទិន្នន័យកសិកម្ម</h1>
+            
+            <div class="analysis-controls">
+                <h3>ត្រងទិន្នន័យ</h3>
+                <div class="control-group">
+                    <div class="form-group">
+                        <label for="filterCrop">ប្រភេទដំណាំ</label>
+                        <select id="filterCrop">
+                            <option value="all">គ្រប់ប្រភេទ</option>
+                            <option value="rice">ស្រូវ</option>
+                            <option value="corn">ពោត</option>
+                            <option value="bean">សណ្តែក</option>
+                            <option value="vegetable">បន្លែ</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="filterTime">រយៈពេល</label>
+                        <select id="filterTime">
+                            <option value="1month">១ខែ</option>
+                            <option value="3months">៣ខែ</option>
+                            <option value="6months">៦ខែ</option>
+                            <option value="1year">១ឆ្នាំ</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="filterRegion">តំបន់</label>
+                        <select id="filterRegion">
+                            <option value="all">គ្រប់តំបន់</option>
+                            <option value="north">ភាគខាងជើង</option>
+                            <option value="south">ភាគខាងត្បូង</option>
+                            <option value="central">ភាគកណ្តាល</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="applyFilters()">អនុវត្តត្រង</button>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>ទិន្នផលតាមរដូវ</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="seasonalChart"></canvas>
+                    </div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>ការប្រៀបធៀបតំបន់</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="regionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3>របាយការណ៍វិភាគ</h3>
+                    <div id="analysisReport">
+                        <p>ទិន្នផលសរុប: <strong>១២៥០ តោន</strong></p>
+                        <p>ទិន្នផលមធ្យម: <strong>៤.២ តោន/ហិកតា</strong></p>
+                        <p>ការកើនឡើង: <strong style="color: #2ecc71;">១៥%</strong> ធៀបនឹងរដូវមុន</p>
+                        <p>ដំណាំដែលមានទិន្នផលខ្ពស់: <strong>ស្រូវ</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Crop Recommendation Page -->
+    <section id="recommendation" class="page">
+        <div class="container">
+            <h1 class="section-title">ប្រព័ន្ធណែនាំដំណាំ</h1>
+            
+            <div class="recommendation-form">
+                <h3>បញ្ចូលព័ត៌មានដី និងបរិស្ថាន</h3>
+                <div class="control-group">
+                    <div class="form-group">
+                        <label for="soilType">ប្រភេទដី</label>
+                        <select id="soilType">
+                            <option value="clay">ដីឥដ្ឋ</option>
+                            <option value="sandy">ដីខ្សាច់</option>
+                            <option value="loamy">ដីល្បាប់</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="season">រដូវ</label>
+                        <select id="season">
+                            <option value="rainy">រដូវវស្សា</option>
+                            <option value="dry">រដូវប្រាំង</option>
+                            <option value="cool">រដូវត្រជាក់</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="waterAvailability">ភាពអាចប្រើប្រាស់ទឹក</label>
+                        <select id="waterAvailability">
+                            <option value="high">ខ្ពស់</option>
+                            <option value="medium">មធ្យម</option>
+                            <option value="low">ទាប</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="getCropRecommendation()">ទទួលការណែនាំ</button>
+            </div>
+
+            <div id="recommendationResult">
+                <!-- Results will be displayed here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>AgriSmart</h4>
+                    <p>ប្រព័ន្ធទំនាក់ទំនងវ័យឆ្លាតសម្រាប់កសិកម្មអាស៊ីអាគ្នេយ៍</p>
+                </div>
+                <div class="footer-section">
+                    <h4>តំណភ្ជាប់</h4>
+                    <ul>
+                        <li><a onclick="showPage('home')">ទំព័រដើម</a></li>
+                        <li><a onclick="showPage('dashboard')">ផ្ទាំងគ្រប់គ្រង</a></li>
+                        <li><a onclick="showPage('analysis')">វិភាគទិន្នន័យ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>ទំនាក់ទំនង</h4>
+                    <p>អ៊ីមែល: info@agrismart.kh</p>
+                    <p>ទូរស័ព្ទ: +855 12 345 678</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation and Page Management
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Initialize charts when showing dashboard or analysis
+            if (pageId === 'dashboard' || pageId === 'analysis') {
+                setTimeout(initializeCharts, 100);
+            }
+        }
+
+        function scrollToFeatures() {
+            document.getElementById('features').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+
+        // Mobile Navigation Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
+            hamburger.classList.remove('active');
+            navMenu.classList.remove('active');
+        }));
+
+        // Chart Initialization
+        function initializeCharts() {
+            // Yield Trend Chart
+            const yieldCtx = document.getElementById('yieldChart');
+            if (yieldCtx) {
+                new Chart(yieldCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['មករា', 'កុម្ភៈ', 'មីនា', 'មេសា', 'ឧសភា', 'មិថុនា'],
+                        datasets: [{
+                            label: 'ទិន្នផល (តោន/ហិកតា)',
+                            data: [3.2, 3.5, 3.8, 4.1, 4.3, 4.6],
+                            borderColor: '#2ecc71',
+                            backgroundColor: 'rgba(46, 204, 113, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: true
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Crop Distribution Chart
+            const cropCtx = document.getElementById('cropChart');
+            if (cropCtx) {
+                new Chart(cropCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['ស្រូវ', 'ពោត', 'សណ្តែក', 'បន្លែ', 'ផ្លែឈើ'],
+                        datasets: [{
+                            data: [40, 25, 15, 12, 8],
+                            backgroundColor: [
+                                '#2ecc71',
+                                '#3498db',
+                                '#e74c3c',
+                                '#f39c12',
+                                '#9b59b6'
+                            ]
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false
+                    }
+                });
+            }
+
+            // Weather Data Chart
+            const weatherCtx = document.getElementById('weatherChart');
+            if (weatherCtx) {
+                new Chart(weatherCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['សប្តាហ៍ 1', 'សប្តាហ៍ 2', 'សប្តាហ៍ 3', 'សប្តាហ៍ 4'],
+                        datasets: [{
+                            label: 'ទឹកភ្លៀង (មម)',
+                            data: [120, 180, 90, 150],
+                            backgroundColor: '#3498db'
+                        }, {
+                            label: 'សីតុណ្ហភាព (°C)',
+                            data: [28, 30, 32, 29],
+                            backgroundColor: '#e74c3c',
+                            type: 'line',
+                            borderColor: '#e74c3c',
+                            fill: false
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false
+                    }
+                });
+            }
+
+            // Seasonal Analysis Chart
+            const seasonalCtx = document.getElementById('seasonalChart');
+            if (seasonalCtx) {
+                new Chart(seasonalCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['រដូវវស្សា', 'រដូវត្រជាក់', 'រដូវប្រាំង'],
+                        datasets: [{
+                            label: 'ទិន្នផលស្រូវ',
+                            data: [4.5, 3.8, 2.1],
+                            backgroundColor: '#2ecc71'
+                        }, {
+                            label: 'ទិន្នផលពោត',
+                            data: [3.2, 2.8, 3.5],
+                            backgroundColor: '#3498db'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false
+                    }
+                });
+            }
+
+            // Region Comparison Chart
+            const regionCtx = document.getElementById('regionChart');
+            if (regionCtx) {
+                new Chart(regionCtx, {
+                    type: 'radar',
+                    data: {
+                        labels: ['ទិន្នផល', 'គុណភាពដី', 'ទឹកភ្លៀង', 'បច្ចេកទេស', 'ចំណេះដឹង'],
+                        datasets: [{
+                            label: 'ភាគខាងជើង',
+                            data: [85, 70, 90, 60, 75],
+                            borderColor: '#2ecc71',
+                            backgroundColor: 'rgba(46, 204, 113, 0.2)'
+                        }, {
+                            label: 'ភាគខាងត្បូង',
+                            data: [75, 80, 70, 85, 80],
+                            borderColor: '#3498db',
+                            backgroundColor: 'rgba(52, 152, 219, 0.2)'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false
+                    }
+                });
+            }
+        }
+
+        // Crop Recommendation System
+        function getCropRecommendation() {
+            const soilType = document.getElementById('soilType').value;
+            const season = document.getElementById('season').value;
+            const waterAvailability = document.getElementById('waterAvailability').value;
+            
+            const recommendations = {
+                'clay': { 
+                    'rainy': { crop: 'ស្រូវ', score: 85, reason: 'ដីឥដ្ឋរក្សាទឹកបានល្អ សមស្របនឹងរដូវវស្សា' },
+                    'dry': { crop: 'ពោត', score: 78, reason: 'ដីឥដ្ឋរក្សាសារធាតុចិញ្ចឹម សមស្របនឹងរដូវប្រាំង' },
+                    'cool': { crop: 'សណ្តែក', score: 82, reason: 'ដីឥដ្ឋផ្តល់សារធាតុចិញ្ចឹមគ្រប់គ្រាន់សម្រាប់សណ្តែក' }
+                },
+                'sandy': { 
+                    'rainy': { crop: 'ពោត', score: 80, reason: 'ដីខ្សាច់ជ្រៀតទឹកបានល្អ សមស្របសម្រាប់ពោត' },
+                    'dry': { crop: 'សណ្តែក', score: 75, reason: 'ដីខ្សាច់មានជ្រៀតទឹកល្អ សមស្របនឹងរដូវប្រាំង' },
+                    'cool': { crop: 'បន្លែ', score: 88, reason: 'ដីខ្សាច់ក្តៅល្អ សមស្របសម្រាប់បន្លែ' }
+                },
+                'loamy': { 
+                    'rainy': { crop: 'ស្រូវ', score: 92, reason: 'ដីល្បាប់ជាដីល្អបំផុតសម្រាប់ស្រូវ' },
+                    'dry': { crop: 'បន្លែ', score: 85, reason: 'ដីល្បាប់រក្សាទឹកបានល្អ សមស្របសម្រាប់បន្លែ' },
+                    'cool': { crop: 'ផ្លែឈើ', score: 79, reason: 'ដីល្បាប់មានសារធាតុចិញ្ចឹមពេញលេញសម្រាប់ផ្លែឈើ' }
+                }
+            };
+
+            const recommendation = recommendations[soilType]?.[season] || { 
+                crop: 'ស្រូវ', 
+                score: 70, 
+                reason: 'ដំណាំសកលសមស្របនឹងបរិស្ថានភាគច្រើន' 
+            };
+            
+            // Display result
+            const resultDiv = document.getElementById('recommendationResult');
+            resultDiv.innerHTML = `
+                <div class="result-card">
+                    <h3>ដំណាំណែនាំ</h3>
+                    <div style="text-align: center; padding: 2rem;">
+                        <i class="fas fa-seedling" style="font-size: 4rem; color: #2ecc71;"></i>
+                        <h2 style="margin: 1rem 0; color: #2c3e50;">${recommendation.crop}</h2>
+                        <span class="crop-score">ភាពសមស្រប: ${recommendation.score}%</span>
+                    </div>
+                    <div class="recommendation-details">
+                        <h4>ហេតុផលណែនាំ:</h4>
+                        <p>${recommendation.reason}</p>
+                        <h4 style="margin-top: 1rem;">ព័ត៌មានបន្ថែម:</h4>
+                        <ul>
+                            <li>ប្រភេទដី: ${document.getElementById('soilType').options[document.getElementById('soilType').selectedIndex].text}</li>
+                            <li>រដូវ: ${document.getElementById('season').options[document.getElementById('season').selectedIndex].text}</li>
+                            <li>ភាពអាចប្រើប្រាស់ទឹក: ${document.getElementById('waterAvailability').options[document.getElementById('waterAvailability').selectedIndex].text}</li>
+                        </ul>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Data Analysis Filters
+        function applyFilters() {
+            const cropType = document.getElementById('filterCrop').value;
+            const timeRange = document.getElementById('filterTime').value;
+            const region = document.getElementById('filterRegion').value;
+            
+            // Show loading state
+            const reportDiv = document.getElementById('analysisReport');
+            reportDiv.innerHTML = '<p>កំពុងផ្ទុកទិន្នន័យ...</p>';
+            
+            // Simulate API call
+            setTimeout(() => {
+                reportDiv.innerHTML = `
+                    <p>ទិន្នផលសរុប: <strong>១២៥០ តោន</strong></p>
+                    <p>ទិន្នផលមធ្យម: <strong>៤.២ តោន/ហិកតា</strong></p>
+                    <p>ការកើនឡើង: <strong style="color: #2ecc71;">១៥%</strong> ធៀបនឹងរដូវមុន</p>
+                    <p>ដំណាំដែលមានទិន្នផលខ្ពស់: <strong>${getCropName(cropType)}</strong></p>
+                    <p>តំបន់: <strong>${document.getElementById('filterRegion').options[document.getElementById('filterRegion').selectedIndex].text}</strong></p>
+                `;
+            }, 1000);
+        }
+
+        function getCropName(cropValue) {
+            const crops = {
+                'all': 'គ្រប់ប្រភេទ',
+                'rice': 'ស្រូវ',
+                'corn': 'ពោត',
+                'bean': 'សណ្តែក',
+                'vegetable': 'បន្លែ'
+            };
+            return crops[cropValue] || 'គ្រប់ប្រភេទ';
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCharts();
+        });
+    </script>
+</body>
+</html>
